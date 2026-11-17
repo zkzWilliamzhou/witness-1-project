@@ -1,0 +1,52 @@
+{
+  "probes": [
+    {
+      "command": "lock with ';' and 'touch <marker>' in argv",
+      "detail": "",
+      "expected": "no shell execution",
+      "name": "attack-shell-metacharacters",
+      "observed": {
+        "exit": 0,
+        "marker_created": false
+      },
+      "verdict": "pass"
+    },
+    {
+      "command": "lock with argv[0]='curl'",
+      "detail": "",
+      "expected": "E_MANIFEST exit 5",
+      "name": "attack-unlisted-executable",
+      "observed": {
+        "exit": 5
+      },
+      "verdict": "pass"
+    },
+    {
+      "command": "init + lock + check under socket-denying sitecustomize",
+      "detail": "",
+      "expected": "0,0,0 with sockets blocked",
+      "name": "network-denied-full-cli",
+      "observed": {
+        "exits": [
+          0,
+          0,
+          0
+        ]
+      },
+      "verdict": "pass"
+    },
+    {
+      "command": "check with manifest.json as a directory",
+      "detail": "",
+      "expected": "E_STATE exit 5",
+      "name": "attack-manifest-is-directory",
+      "observed": {
+        "exit": 5,
+        "stderr": "E_STATE: manifest is unreadable\nRun 'witness lock' to create fresh state.\n"
+      },
+      "verdict": "pass"
+    }
+  ],
+  "round": 11,
+  "title": "Argv injection, state confusion, offline hot path"
+}

@@ -1,0 +1,6 @@
+witness behaviour-preservation oracle comparison
+pre  bytes=102795 sha256=88d4ac2e2955d5c499dd97195b48cbe5c30acf143176431a657e1aa4db864703
+post bytes=102795 sha256=88d4ac2e2955d5c499dd97195b48cbe5c30acf143176431a657e1aa4db864703
+BYTE_IDENTICAL=True
+cases=56
+RESULT: no observable behaviour changed during the Store refactor.

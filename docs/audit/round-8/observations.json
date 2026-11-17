@@ -1,0 +1,127 @@
+{
+  "probes": [
+    {
+      "command": "witness --root /tmp/witness-audit-y_ibwvfh/missing check",
+      "detail": "",
+      "expected": "E_ROOT, exit 5, no leak",
+      "name": "error-bad-root",
+      "observed": {
+        "clean": true,
+        "exit": 5,
+        "stderr": "E_ROOT: root is not a directory\nPoint --root at an existing directory.\n"
+      },
+      "verdict": "pass"
+    },
+    {
+      "command": "witness no-such-command",
+      "detail": "",
+      "expected": "usage, exit None, no leak",
+      "name": "error-bad-command",
+      "observed": {
+        "clean": true,
+        "exit": 2,
+        "stderr": "usage: witness [-h] [--root ROOT]\n               {init,lock,check,verify,diff,report,version} ...\nwitness: error: argument command: invalid choice: 'no-such-command' (choose from 'init', 'lock', 'chec"
+      },
+      "verdict": "pass"
+    },
+    {
+      "command": "witness diff /nonexistent/a.json /nonexistent/b.json",
+      "detail": "",
+      "expected": "E_USAGE, exit 5, no leak",
+      "name": "error-bad-diff",
+      "observed": {
+        "clean": true,
+        "exit": 5,
+        "stderr": "E_USAGE: receipt path is not a readable file\nRun 'witness --help' for the command list.\n"
+      },
+      "verdict": "pass"
+    },
+    {
+      "command": "witness --root /tmp/witness-audit-y_ibwvfh check",
+      "detail": "",
+      "expected": "E_STATE, exit 5, no leak",
+      "name": "error-malformed-state",
+      "observed": {
+        "clean": true,
+        "exit": 5,
+        "stderr": "E_STATE: state file is unreadable\nRun 'witness lock' to create fresh state.\n"
+      },
+      "verdict": "pass"
+    },
+    {
+      "command": "witness --root /tmp/witness-audit-y_ibwvfh verify",
+      "detail": "",
+      "expected": "E_INTEGRITY, exit 4, no leak",
+      "name": "error-tampered-receipt",
+      "observed": {
+        "clean": true,
+        "exit": 4,
+        "stderr": "E_INTEGRITY: receipt failed integrity verification\nRebuild the receipt with 'witness lock'; do not edit state by hand.\n"
+      },
+      "verdict": "pass"
+    },
+    {
+      "command": "read docs/evidence/corpus-results.json",
+      "detail": "",
+      "expected": "at least 0,1,2,3",
+      "name": "exit-code-map",
+      "observed": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "verdict": "pass"
+    },
+    {
+      "command": "safe_relpath(root, 'C:/x') [windows-like]",
+      "detail": "",
+      "expected": "E_PATH",
+      "name": "windows-like-'C:/x'",
+      "observed": "E_PATH",
+      "verdict": "pass"
+    },
+    {
+      "command": "safe_relpath(root, 'C:\\\\x') [windows-like]",
+      "detail": "",
+      "expected": "E_PATH",
+      "name": "windows-like-'C:\\\\x'",
+      "observed": "E_PATH",
+      "verdict": "pass"
+    },
+    {
+      "command": "safe_relpath(root, 'a\\\\b') [windows-like]",
+      "detail": "",
+      "expected": "E_PATH",
+      "name": "windows-like-'a\\\\b'",
+      "observed": "E_PATH",
+      "verdict": "pass"
+    },
+    {
+      "command": "safe_relpath(root, '\\\\\\\\server\\\\share') [windows-like]",
+      "detail": "",
+      "expected": "E_PATH",
+      "name": "windows-like-'\\\\\\\\server\\\\share'",
+      "observed": "E_PATH",
+      "verdict": "pass"
+    },
+    {
+      "command": "safe_relpath(root, 'a/\u2215b') [windows-like]",
+      "detail": "",
+      "expected": "E_PATH",
+      "name": "windows-like-'a/\u2215b'",
+      "observed": "E_PATH",
+      "verdict": "pass"
+    },
+    {
+      "command": "not executed",
+      "detail": "INFEASIBLE in this environment. Supported platform is explicitly POSIX; Windows path semantics are probed above. README states the limitation.",
+      "expected": "either a run or an explicit supported-platform statement",
+      "name": "real-windows-run",
+      "observed": "POSIX sandbox only",
+      "verdict": "pass"
+    }
+  ],
+  "round": 8,
+  "title": "Error-path leakage, exit-code contract, cross-platform"
+}

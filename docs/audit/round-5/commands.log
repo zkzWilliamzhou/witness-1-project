@@ -1,0 +1,19 @@
+canonical_bytes({'x': 'invalid-utf8' decode(surrogateescape)})
+sha256_text('invalid-utf8')
+canonical_bytes({'x': 'overlong' decode(surrogateescape)})
+sha256_text('overlong')
+canonical_bytes({'x': 'rtl' decode(surrogateescape)})
+sha256_text('rtl')
+canonical_bytes({'x': 'nul' decode(surrogateescape)})
+sha256_text('nul')
+canonical_bytes({'x': 'control' decode(surrogateescape)})
+sha256_text('control')
+canonical_bytes({'x': 'bom' decode(surrogateescape)})
+sha256_text('bom')
+canonical_bytes({'x': 'huge' decode(surrogateescape)})
+sha256_text('huge')
+normalize_output on binary-ish text
+safe_relpath(root, nul-path)
+safe_relpath(root, invalid-path)
+init + lock + check with binary stdout
+check with invalid-UTF-8 manifest

@@ -1,0 +1,168 @@
+{
+  "all_passed": true,
+  "confirmed_findings": 1,
+  "rounds": [
+    {
+      "confirmed_findings": [],
+      "failed_attacks": [],
+      "failed_probes": [],
+      "probes_failed": 0,
+      "probes_passed": 20,
+      "probes_total": 20,
+      "round": 1,
+      "status": "passed",
+      "title": "Path traversal"
+    },
+    {
+      "confirmed_findings": [],
+      "failed_attacks": [
+        "attack-symlink-receipt",
+        "attack-symlink-source"
+      ],
+      "failed_probes": [],
+      "probes_failed": 0,
+      "probes_passed": 4,
+      "probes_total": 4,
+      "round": 2,
+      "status": "passed",
+      "title": "Symlink escape"
+    },
+    {
+      "confirmed_findings": [],
+      "failed_attacks": [],
+      "failed_probes": [],
+      "probes_failed": 0,
+      "probes_passed": 3,
+      "probes_total": 3,
+      "round": 3,
+      "status": "passed",
+      "title": "TOCTOU"
+    },
+    {
+      "confirmed_findings": [],
+      "failed_attacks": [],
+      "failed_probes": [],
+      "probes_failed": 0,
+      "probes_passed": 3,
+      "probes_total": 3,
+      "round": 4,
+      "status": "passed",
+      "title": "Partial writes"
+    },
+    {
+      "confirmed_findings": [],
+      "failed_attacks": [],
+      "failed_probes": [],
+      "probes_failed": 0,
+      "probes_passed": 19,
+      "probes_total": 19,
+      "round": 5,
+      "status": "passed",
+      "title": "Unicode and binary input"
+    },
+    {
+      "confirmed_findings": [],
+      "failed_attacks": [
+        "attack-flip-byte",
+        "attack-reorder",
+        "attack-alter-metadata",
+        "attack-alter-entry-meta"
+      ],
+      "failed_probes": [],
+      "probes_failed": 0,
+      "probes_passed": 6,
+      "probes_total": 6,
+      "round": 6,
+      "status": "passed",
+      "title": "Hash-chain integrity"
+    },
+    {
+      "confirmed_findings": [],
+      "failed_attacks": [],
+      "failed_probes": [],
+      "probes_failed": 0,
+      "probes_passed": 7,
+      "probes_total": 7,
+      "round": 7,
+      "status": "passed",
+      "title": "Resource exhaustion"
+    },
+    {
+      "confirmed_findings": [],
+      "failed_attacks": [],
+      "failed_probes": [],
+      "probes_failed": 0,
+      "probes_passed": 12,
+      "probes_total": 12,
+      "round": 8,
+      "status": "passed",
+      "title": "Error-path leakage, exit-code contract, cross-platform"
+    },
+    {
+      "confirmed_findings": [],
+      "failed_attacks": [
+        "attack-secret-redaction",
+        "attack-secret-in-output-file"
+      ],
+      "failed_probes": [],
+      "probes_failed": 0,
+      "probes_passed": 3,
+      "probes_total": 3,
+      "round": 9,
+      "status": "passed",
+      "title": "Redaction bypass and secret leakage"
+    },
+    {
+      "confirmed_findings": [],
+      "failed_attacks": [
+        "attack-unknown-normalizer",
+        "attack-duplicate-entry-id"
+      ],
+      "failed_probes": [],
+      "probes_failed": 0,
+      "probes_passed": 5,
+      "probes_total": 5,
+      "round": 10,
+      "status": "passed",
+      "title": "Determinism, replay and schema rejection"
+    },
+    {
+      "confirmed_findings": [],
+      "failed_attacks": [
+        "attack-shell-metacharacters",
+        "attack-unlisted-executable",
+        "attack-manifest-is-directory"
+      ],
+      "failed_probes": [],
+      "probes_failed": 0,
+      "probes_passed": 4,
+      "probes_total": 4,
+      "round": 11,
+      "status": "passed",
+      "title": "Argv injection, state confusion, offline hot path"
+    },
+    {
+      "confirmed_findings": [
+        {
+          "id": "R-2",
+          "mitigation": "Documented in README, GLOSSARY, ADR-0002 and the report itself; no SAFE verdict is emitted.",
+          "severity": "known-limitation",
+          "summary": "`touches` is declared/static, not measured execution coverage"
+        }
+      ],
+      "failed_attacks": [
+        "attack-out-of-scope-change",
+        "attack-declare-everything"
+      ],
+      "failed_probes": [],
+      "probes_failed": 0,
+      "probes_passed": 5,
+      "probes_total": 5,
+      "round": 12,
+      "status": "passed",
+      "title": "Scope accounting and honest coverage limits"
+    }
+  ],
+  "total_probes": 91,
+  "total_rounds": 12
+}

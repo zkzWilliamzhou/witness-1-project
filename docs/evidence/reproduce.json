@@ -1,0 +1,111 @@
+{
+  "failures": [],
+  "passed": true,
+  "steps": [
+    {
+      "command": "sha256 over witnesspkg/, tests/, scripts/, witness.py",
+      "env": {
+        "cwd": "/data/workspace/witness",
+        "file_count": 24,
+        "machine": "x86_64",
+        "platform": "Linux-6.6.69-cube.bm.guest.005.x-g039db8913c80-x86_64-with-glibc2.35",
+        "python": "3.10.12",
+        "source_digest": "ae151ce140ecdca4db5201439e290390ddf4ab581de3b28aba464341de039997"
+      },
+      "exit": 0,
+      "label": "environment lock + artifact digests",
+      "step": 1
+    },
+    {
+      "command": "/usr/bin/python3 -m compileall -q witnesspkg witness.py scripts tests",
+      "elapsed_seconds": 0.662,
+      "exit": 0,
+      "label": "compileall",
+      "stderr_tail": "",
+      "stdout_tail": "",
+      "step": 2
+    },
+    {
+      "command": "/usr/bin/python3 -m unittest discover -s tests -v",
+      "elapsed_seconds": 33.935,
+      "exit": 0,
+      "label": "full test suite",
+      "stderr_tail": "5_chain_and_tamper (test_core.TestSandboxAndReceipt) ... ok\ntest_all_cases (test_corpus.TestCorpus) ... ok\ntest_deletion_test_is_recorded (test_store.StoreContract) ... ok\ntest_disk_and_memory_satisfy_the_same_contract (test_store.StoreContract) ... ok\ntest_malformed_state_same_error (test_store.StoreContract) ... ok\ntest_manifest_bytes_parser_matches_disk_loader (test_store.StoreContract) ... ok\n\n----------------------------------------------------------------------\nRan 46 tests in 33.492s\n\nOK\n",
+      "stdout_tail": "",
+      "step": 3
+    },
+    {
+      "command": "/usr/bin/python3 scripts/audit.py",
+      "elapsed_seconds": 24.491,
+      "exit": 0,
+      "label": "audit rounds 1-8",
+      "stderr_tail": "",
+      "stdout_tail": "round 1: passed (20/20 probes)\nround 2: passed (4/4 probes)\nround 3: passed (3/3 probes)\nround 4: passed (3/3 probes)\nround 5: passed (19/19 probes)\nround 6: passed (6/6 probes)\nround 7: passed (7/7 probes)\nround 8: passed (12/12 probes)\n",
+      "step": 4
+    },
+    {
+      "command": "/usr/bin/python3 scripts/audit_extra.py",
+      "elapsed_seconds": 13.626,
+      "exit": 0,
+      "label": "audit rounds 9-12",
+      "stderr_tail": "",
+      "stdout_tail": "round 9: passed (3/3 probes)\nround 10: passed (5/5 probes)\nround 11: passed (4/4 probes)\nround 12: passed (5/5 probes)\n",
+      "step": 4
+    },
+    {
+      "all_passed": true,
+      "command": "read docs/audit/summary.json",
+      "exit": 0,
+      "label": "audit decision replay",
+      "probes": 91,
+      "rounds": 12,
+      "step": 4
+    },
+    {
+      "command": "bash scripts/demo.sh",
+      "elapsed_seconds": 7.085,
+      "exit": 0,
+      "label": "unattended offline demo",
+      "stderr_tail": "",
+      "stdout_tail": "7db9dc48a8ae0305b1ae165a2a6bc608313d357f659c77 -> 402016c207dca569569cae1ef275fadbf9120c28652a9b5ced19dd492e2d0399\nenv          f9b20361169222eb9fd12cddd83e57e6c22f58ee13e54c9cd8224943bff48914 -> f9b20361169222eb9fd12cddd83e57e6c22f58ee13e54c9cd8224943bff48914\nnormalizers  n1\n\nunchanged (1):\n  - readme-01\n\ndrift (0):\n\ninconclusive (0):\n\nunverified (1):\n  - surprise.txt (added)\n\nignored fields (0):\n\nunknown (0):\n\nexit: 3 UNVERIFIED\n\nwitness does not prove correctness, security, absence of defects, production readiness, or equivalence outside the declared commands. Identical outputs do not establish semantic correctness. A green result must never replace tests, review, or threat modelling.\n\ncheck exit = 3 (3 means UNVERIFIED, not clean)\n\n== demo complete in 6.89s (no network, no install) ==\n",
+      "step": 5
+    },
+    {
+      "byte_identical": true,
+      "cases": 56,
+      "command": "byte compare golden-pre.json golden-post.json",
+      "exit": 0,
+      "label": "pre/post oracle comparison",
+      "sha256": "88d4ac2e2955d5c499dd97195b48cbe5c30acf143176431a657e1aa4db864703",
+      "step": 6
+    },
+    {
+      "command": "check REQUIRED_DOCS + corpus-results.json + deps.json",
+      "exit": 0,
+      "label": "release docs present and derived from evidence",
+      "missing": [],
+      "step": 7
+    },
+    {
+      "command": "/usr/bin/python3 scripts/check_deps.py",
+      "elapsed_seconds": 0.476,
+      "exit": 0,
+      "label": "no third-party import / no network call",
+      "stderr_tail": "",
+      "stdout_tail": "check_deps: 13 files, third-party=0, network=0, passed=True -> /data/workspace/witness/docs/evidence/deps.json\n",
+      "step": 8
+    },
+    {
+      "artifacts": [
+        "docs/RELEASE.md",
+        "07-evidence.json",
+        "docs/evidence/reproduce.json",
+        "docs/evidence/golden-diff.txt"
+      ],
+      "command": "write docs/RELEASE.md + 07-evidence.json",
+      "exit": 0,
+      "label": "signed release manifest",
+      "step": 9
+    }
+  ]
+}

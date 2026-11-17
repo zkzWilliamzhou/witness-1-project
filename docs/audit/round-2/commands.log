@@ -1,0 +1,4 @@
+scan(root) with symlink -> outside
+init + lock + check with symlink target
+diff <symlink> <symlink>
+lock with echo.py symlinked outside

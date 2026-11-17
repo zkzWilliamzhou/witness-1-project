@@ -1,0 +1,58 @@
+{
+  "probes": [
+    {
+      "command": "init + lock #1 | lock #2 against the identical tree",
+      "detail": "",
+      "expected": "byte-identical receipts",
+      "name": "receipt-determinism",
+      "observed": {
+        "bytes": 1158,
+        "identical": true
+      },
+      "verdict": "pass"
+    },
+    {
+      "command": "check #1 and #2",
+      "detail": "",
+      "expected": "byte-identical JSON reports",
+      "name": "report-determinism",
+      "observed": {
+        "c1": 0,
+        "c2": 0,
+        "identical": true
+      },
+      "verdict": "pass"
+    },
+    {
+      "command": "compare --json stdout with report.json",
+      "detail": "",
+      "expected": "equal objects",
+      "name": "json-derives-from-same-object",
+      "observed": true,
+      "verdict": "pass"
+    },
+    {
+      "command": "lock with unknown normaliser",
+      "detail": "",
+      "expected": "E_MANIFEST exit 5",
+      "name": "attack-unknown-normalizer",
+      "observed": {
+        "exit": 5,
+        "stderr": "E_MANIFEST: normalize contains an unknown rule\nRun 'witness init' or fix .witness/manifest.json.\n"
+      },
+      "verdict": "pass"
+    },
+    {
+      "command": "lock with duplicate entry ids",
+      "detail": "",
+      "expected": "E_MANIFEST exit 5",
+      "name": "attack-duplicate-entry-id",
+      "observed": {
+        "exit": 5
+      },
+      "verdict": "pass"
+    }
+  ],
+  "round": 10,
+  "title": "Determinism, replay and schema rejection"
+}

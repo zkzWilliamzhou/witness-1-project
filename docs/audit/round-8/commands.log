@@ -1,0 +1,12 @@
+init + lock
+witness --root /tmp/witness-audit-y_ibwvfh/missing check
+witness no-such-command
+witness diff /nonexistent/a.json /nonexistent/b.json
+witness --root /tmp/witness-audit-y_ibwvfh check
+witness --root /tmp/witness-audit-y_ibwvfh verify
+read docs/evidence/corpus-results.json
+safe_relpath(root, 'C:/x') [windows-like]
+safe_relpath(root, 'C:\\x') [windows-like]
+safe_relpath(root, 'a\\b') [windows-like]
+safe_relpath(root, '\\\\server\\share') [windows-like]
+safe_relpath(root, 'a/∕b') [windows-like]

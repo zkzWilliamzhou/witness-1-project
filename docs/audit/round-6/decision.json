@@ -1,0 +1,16 @@
+{
+  "confirmed_findings": [],
+  "failed_attacks": [
+    "attack-flip-byte",
+    "attack-reorder",
+    "attack-alter-metadata",
+    "attack-alter-entry-meta"
+  ],
+  "failed_probes": [],
+  "probes_failed": 0,
+  "probes_passed": 6,
+  "probes_total": 6,
+  "round": 6,
+  "status": "passed",
+  "title": "Hash-chain integrity"
+}

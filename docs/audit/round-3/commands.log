@@ -1,0 +1,2 @@
+write_atomic onto an existing symlink path
+300 concurrent read/swap iterations on state path

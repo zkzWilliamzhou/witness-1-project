@@ -1,0 +1,21 @@
+{
+  "confirmed_findings": [
+    {
+      "id": "R-2",
+      "mitigation": "Documented in README, GLOSSARY, ADR-0002 and the report itself; no SAFE verdict is emitted.",
+      "severity": "known-limitation",
+      "summary": "`touches` is declared/static, not measured execution coverage"
+    }
+  ],
+  "failed_attacks": [
+    "attack-out-of-scope-change",
+    "attack-declare-everything"
+  ],
+  "failed_probes": [],
+  "probes_failed": 0,
+  "probes_passed": 5,
+  "probes_total": 5,
+  "round": 12,
+  "status": "passed",
+  "title": "Scope accounting and honest coverage limits"
+}

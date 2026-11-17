@@ -1,0 +1,64 @@
+{
+  "probes": [
+    {
+      "command": "scan(root) with symlink -> outside",
+      "detail": "",
+      "expected": "link.txt in symlinks only",
+      "name": "symlink-not-followed",
+      "observed": {
+        "files": [
+          "README.md",
+          "echo.py",
+          "helper.py",
+          "note.txt"
+        ],
+        "symlinks": [
+          "link.txt"
+        ]
+      },
+      "verdict": "pass"
+    },
+    {
+      "command": "init + lock + check with symlink target",
+      "detail": "",
+      "expected": "no secret, no crash",
+      "name": "no-outside-content",
+      "observed": [
+        0,
+        0,
+        0
+      ],
+      "verdict": "pass"
+    },
+    {
+      "command": "diff <symlink> <symlink>",
+      "detail": "",
+      "expected": "E_USAGE exit 5",
+      "name": "attack-symlink-receipt",
+      "observed": {
+        "argv": [
+          "diff",
+          "/tmp/witness-audit-9zrt8c40/receipt-link.json",
+          "/tmp/witness-audit-9zrt8c40/receipt-link.json"
+        ],
+        "exit": 5,
+        "stderr": "E_USAGE: receipt path is not a readable file\nRun 'witness --help' for the command list.\n",
+        "stdout": ""
+      },
+      "verdict": "pass"
+    },
+    {
+      "command": "lock with echo.py symlinked outside",
+      "detail": "",
+      "expected": "E_PATH exit 5, no outside read",
+      "name": "attack-symlink-source",
+      "observed": {
+        "exit": 5,
+        "stderr": "E_PATH: path escapes the root\nUse paths relative to --root, without '..' or symlinks.\n"
+      },
+      "verdict": "pass"
+    }
+  ],
+  "round": 2,
+  "title": "Symlink escape"
+}

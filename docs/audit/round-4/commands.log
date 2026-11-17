@@ -1,0 +1,4 @@
+write_atomic(state, b'BASELINE')
+inject os.replace failure mid-write, then write_atomic again
+verify atomic replacement after recovery
+kill child process during a large atomic write

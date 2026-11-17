@@ -1,0 +1,81 @@
+{
+  "probes": [
+    {
+      "command": "lock with max_bytes=500, output=100",
+      "detail": "",
+      "expected": "inconclusive if > cap, else ok",
+      "name": "output-cap-100",
+      "observed": {
+        "reason": "",
+        "status": "ok"
+      },
+      "verdict": "pass"
+    },
+    {
+      "command": "lock with max_bytes=500, output=5000",
+      "detail": "",
+      "expected": "inconclusive if > cap, else ok",
+      "name": "output-cap-5000",
+      "observed": {
+        "reason": "output-truncated",
+        "status": "inconclusive"
+      },
+      "verdict": "pass"
+    },
+    {
+      "command": "lock with max_bytes=500, output=200000",
+      "detail": "",
+      "expected": "inconclusive if > cap, else ok",
+      "name": "output-cap-200000",
+      "observed": {
+        "reason": "output-truncated",
+        "status": "inconclusive"
+      },
+      "verdict": "pass"
+    },
+    {
+      "command": "lock with timeout_ms=300, sleep=10ms",
+      "detail": "",
+      "expected": "timeout only when slow",
+      "name": "timeout-10",
+      "observed": {
+        "reason": "",
+        "status": "ok"
+      },
+      "verdict": "pass"
+    },
+    {
+      "command": "lock with timeout_ms=300, sleep=1500ms",
+      "detail": "",
+      "expected": "timeout only when slow",
+      "name": "timeout-1500",
+      "observed": {
+        "reason": "timeout",
+        "status": "inconclusive"
+      },
+      "verdict": "pass"
+    },
+    {
+      "command": "scan a tree with 20001 files",
+      "detail": "",
+      "expected": "E_LIMIT",
+      "name": "file-count-limit",
+      "observed": "E_LIMIT",
+      "verdict": "pass"
+    },
+    {
+      "command": "assert MAX_FILES / MAX_TOTAL_BYTES / MAX_SINGLE_FILE are bounded",
+      "detail": "",
+      "expected": "positive bounds",
+      "name": "limits-declared",
+      "observed": {
+        "MAX_FILES": 20000,
+        "MAX_SINGLE_FILE": 16777216,
+        "MAX_TOTAL_BYTES": 67108864
+      },
+      "verdict": "pass"
+    }
+  ],
+  "round": 7,
+  "title": "Resource exhaustion"
+}

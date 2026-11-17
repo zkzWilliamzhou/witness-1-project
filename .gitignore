@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# witness runtime state (never commit a locked receipt or a report)
+.witness/
+
+# verification scratch
+.golden/
+.redcopy/
+docs/evidence/reproduce.log
+
+# demo mutations
+examples/demo-repo/surprise.txt
+examples/demo-repo/out.txt

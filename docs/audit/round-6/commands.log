@@ -1,0 +1,7 @@
+init + lock
+verify with flip-byte
+verify with reorder
+verify with alter-metadata
+verify with alter-entry-meta
+verify with intact receipt
+diff intact left vs intact right

@@ -1,0 +1,5 @@
+init + lock #1
+lock #2 against the identical tree
+check #1 and #2
+lock with unknown normaliser
+lock with duplicate entry ids

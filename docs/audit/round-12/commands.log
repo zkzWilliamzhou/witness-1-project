@@ -1,0 +1,5 @@
+check after changing only the touched entry script (benign comment)
+check after adding an untouched file
+check after changing only .witness/report.json
+check after changing only .git/config
+declare every path in touches, then change surprise.txt

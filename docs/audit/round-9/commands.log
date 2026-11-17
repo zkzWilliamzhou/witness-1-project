@@ -1,0 +1,4 @@
+init
+lock with allowlisted secret in env
+check --json with secrets in output
+lock with secret written to a declared output file

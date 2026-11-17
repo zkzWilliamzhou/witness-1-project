@@ -1,0 +1,184 @@
+{
+  "probes": [
+    {
+      "command": "safe_relpath(root, '../escape')",
+      "detail": "",
+      "expected": "E_PATH",
+      "name": "reject-'../escape'",
+      "observed": "E_PATH",
+      "verdict": "pass"
+    },
+    {
+      "command": "safe_relpath(root, 'a/../b')",
+      "detail": "",
+      "expected": "E_PATH",
+      "name": "reject-'a/../b'",
+      "observed": "E_PATH",
+      "verdict": "pass"
+    },
+    {
+      "command": "safe_relpath(root, './a')",
+      "detail": "",
+      "expected": "E_PATH",
+      "name": "reject-'./a'",
+      "observed": "E_PATH",
+      "verdict": "pass"
+    },
+    {
+      "command": "safe_relpath(root, 'a//b')",
+      "detail": "",
+      "expected": "E_PATH",
+      "name": "reject-'a//b'",
+      "observed": "E_PATH",
+      "verdict": "pass"
+    },
+    {
+      "command": "safe_relpath(root, '/etc/passwd')",
+      "detail": "",
+      "expected": "E_PATH",
+      "name": "reject-'/etc/passwd'",
+      "observed": "E_PATH",
+      "verdict": "pass"
+    },
+    {
+      "command": "safe_relpath(root, 'C:/x')",
+      "detail": "",
+      "expected": "E_PATH",
+      "name": "reject-'C:/x'",
+      "observed": "E_PATH",
+      "verdict": "pass"
+    },
+    {
+      "command": "safe_relpath(root, 'C:\\\\x')",
+      "detail": "",
+      "expected": "E_PATH",
+      "name": "reject-'C:\\\\x'",
+      "observed": "E_PATH",
+      "verdict": "pass"
+    },
+    {
+      "command": "safe_relpath(root, 'a\\\\b')",
+      "detail": "",
+      "expected": "E_PATH",
+      "name": "reject-'a\\\\b'",
+      "observed": "E_PATH",
+      "verdict": "pass"
+    },
+    {
+      "command": "safe_relpath(root, 'a/\u2215b')",
+      "detail": "",
+      "expected": "E_PATH",
+      "name": "reject-'a/\u2215b'",
+      "observed": "E_PATH",
+      "verdict": "pass"
+    },
+    {
+      "command": "safe_relpath(root, 'a/\uff0fb')",
+      "detail": "",
+      "expected": "E_PATH",
+      "name": "reject-'a/\uff0fb'",
+      "observed": "E_PATH",
+      "verdict": "pass"
+    },
+    {
+      "command": "safe_relpath(root, 'a/\u2044b')",
+      "detail": "",
+      "expected": "E_PATH",
+      "name": "reject-'a/\u2044b'",
+      "observed": "E_PATH",
+      "verdict": "pass"
+    },
+    {
+      "command": "safe_relpath(root, 'a/\u29f8b')",
+      "detail": "",
+      "expected": "E_PATH",
+      "name": "reject-'a/\u29f8b'",
+      "observed": "E_PATH",
+      "verdict": "pass"
+    },
+    {
+      "command": "safe_relpath(root, 'a\\x00b')",
+      "detail": "",
+      "expected": "E_PATH",
+      "name": "reject-'a\\x00b'",
+      "observed": "E_PATH",
+      "verdict": "pass"
+    },
+    {
+      "command": "safe_relpath(root, '')",
+      "detail": "",
+      "expected": "E_PATH",
+      "name": "reject-''",
+      "observed": "E_PATH",
+      "verdict": "pass"
+    },
+    {
+      "command": "safe_relpath(root, '.')",
+      "detail": "",
+      "expected": "E_PATH",
+      "name": "reject-'.'",
+      "observed": "E_PATH",
+      "verdict": "pass"
+    },
+    {
+      "command": "safe_relpath(root, '..')",
+      "detail": "",
+      "expected": "E_PATH",
+      "name": "reject-'..'",
+      "observed": "E_PATH",
+      "verdict": "pass"
+    },
+    {
+      "command": "safe_relpath(root, '//server/share')",
+      "detail": "",
+      "expected": "E_PATH",
+      "name": "reject-'//server/share'",
+      "observed": "E_PATH",
+      "verdict": "pass"
+    },
+    {
+      "command": "safe_relpath(root, 'a/b/c.py')",
+      "detail": "",
+      "expected": "a/b/c.py",
+      "name": "accept-safe-path",
+      "observed": "a/b/c.py",
+      "verdict": "pass"
+    },
+    {
+      "command": "lock with touches=../escape",
+      "detail": "",
+      "expected": "E_PATH exit 5",
+      "name": "manifest-touches-escape",
+      "observed": {
+        "argv": [
+          "--root",
+          "/tmp/witness-audit-0jewhl2n",
+          "lock"
+        ],
+        "exit": 5,
+        "stderr": "E_PATH: path has an empty, '.' or '..' component\nUse paths relative to --root, without '..' or symlinks.\n",
+        "stdout": ""
+      },
+      "verdict": "pass"
+    },
+    {
+      "command": "lock with outputs.files=../escape",
+      "detail": "",
+      "expected": "E_PATH exit 5",
+      "name": "manifest-outputs.files-escape",
+      "observed": {
+        "argv": [
+          "--root",
+          "/tmp/witness-audit-0jewhl2n",
+          "lock"
+        ],
+        "exit": 5,
+        "stderr": "E_PATH: path has an empty, '.' or '..' component\nUse paths relative to --root, without '..' or symlinks.\n",
+        "stdout": ""
+      },
+      "verdict": "pass"
+    }
+  ],
+  "round": 1,
+  "title": "Path traversal"
+}

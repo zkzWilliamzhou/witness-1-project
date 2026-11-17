@@ -1,0 +1,15 @@
+{
+  "confirmed_findings": [],
+  "failed_attacks": [
+    "attack-shell-metacharacters",
+    "attack-unlisted-executable",
+    "attack-manifest-is-directory"
+  ],
+  "failed_probes": [],
+  "probes_failed": 0,
+  "probes_passed": 4,
+  "probes_total": 4,
+  "round": 11,
+  "status": "passed",
+  "title": "Argv injection, state confusion, offline hot path"
+}

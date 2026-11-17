@@ -1,0 +1,7 @@
+lock with max_bytes=500, output=100
+lock with max_bytes=500, output=5000
+lock with max_bytes=500, output=200000
+lock with timeout_ms=300, sleep=10ms
+lock with timeout_ms=300, sleep=1500ms
+scan a tree with 20001 files
+assert MAX_FILES / MAX_TOTAL_BYTES / MAX_SINGLE_FILE are bounded

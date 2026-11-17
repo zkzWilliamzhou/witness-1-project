@@ -1,0 +1,11 @@
+{
+  "confirmed_findings": [],
+  "failed_attacks": [],
+  "failed_probes": [],
+  "probes_failed": 0,
+  "probes_passed": 20,
+  "probes_total": 20,
+  "round": 1,
+  "status": "passed",
+  "title": "Path traversal"
+}

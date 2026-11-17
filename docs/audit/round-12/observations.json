@@ -1,0 +1,73 @@
+{
+  "probes": [
+    {
+      "command": "check after changing only the touched entry script (benign comment)",
+      "detail": "",
+      "expected": "0 unverified",
+      "name": "touched-change-not-unverified",
+      "observed": {
+        "exit": 0,
+        "unverified": 0
+      },
+      "verdict": "pass"
+    },
+    {
+      "command": "check after adding an untouched file",
+      "detail": "",
+      "expected": "surprise.txt listed",
+      "name": "attack-out-of-scope-change",
+      "observed": {
+        "unverified": [
+          {
+            "change": "added",
+            "path": "surprise.txt"
+          }
+        ]
+      },
+      "verdict": "pass"
+    },
+    {
+      "command": "check after changing only .witness/report.json",
+      "detail": "",
+      "expected": "no .witness paths",
+      "name": "state-dir-not-unverified",
+      "observed": {
+        "unverified": [
+          {
+            "change": "added",
+            "path": "surprise.txt"
+          }
+        ]
+      },
+      "verdict": "pass"
+    },
+    {
+      "command": "check after changing only .git/config",
+      "detail": "",
+      "expected": "no .git paths",
+      "name": "git-dir-not-unverified",
+      "observed": {
+        "unverified": [
+          {
+            "change": "added",
+            "path": "surprise.txt"
+          }
+        ]
+      },
+      "verdict": "pass"
+    },
+    {
+      "command": "declare every path in touches, then change surprise.txt",
+      "detail": "CONFIRMED LIMITATION (R-2): `touches` is a declaration, not execution coverage. A manifest that declares every path yields an empty unverified bucket. This is honest but weaker than true coverage; README states it.",
+      "expected": "limitation is visible and documented, not silently hidden",
+      "name": "attack-declare-everything",
+      "observed": {
+        "documented": true,
+        "unverified": []
+      },
+      "verdict": "pass"
+    }
+  ],
+  "round": 12,
+  "title": "Scope accounting and honest coverage limits"
+}

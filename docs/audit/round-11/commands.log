@@ -1,0 +1,4 @@
+lock with ';' and 'touch <marker>' in argv
+lock with argv[0]='curl'
+init + lock + check under socket-denying sitecustomize
+check with manifest.json as a directory

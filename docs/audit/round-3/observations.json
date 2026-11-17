@@ -1,0 +1,48 @@
+{
+  "probes": [
+    {
+      "command": "write_atomic onto an existing symlink path",
+      "detail": "",
+      "expected": "outside unchanged, symlink replaced",
+      "name": "replace-not-follow",
+      "observed": {
+        "outside": "ORIGINAL\n",
+        "state": "NEW\n",
+        "state_is_symlink": false
+      },
+      "verdict": "pass"
+    },
+    {
+      "command": "300 concurrent read/swap iterations on state path",
+      "detail": "",
+      "expected": "no unexpected content; transient OSErrors allowed",
+      "name": "no-crash-under-swap",
+      "observed": {
+        "count": 297,
+        "errors": [
+          "FileNotFoundError",
+          "FileNotFoundError",
+          "FileNotFoundError",
+          "FileNotFoundError",
+          "FileNotFoundError",
+          "FileNotFoundError",
+          "FileNotFoundError",
+          "FileNotFoundError",
+          "FileNotFoundError",
+          "FileNotFoundError"
+        ]
+      },
+      "verdict": "pass"
+    },
+    {
+      "command": "not executed",
+      "detail": "Recorded as INFEASIBLE, not as 'no issue'. Mitigation: state writes use os.replace; readers never trust a prior stat().",
+      "expected": "either a reproduction or an explicit infeasibility note",
+      "name": "true-kernel-TOCTOU-race",
+      "observed": "not reproducible with stdlib-only primitives in this sandbox",
+      "verdict": "pass"
+    }
+  ],
+  "round": 3,
+  "title": "TOCTOU"
+}

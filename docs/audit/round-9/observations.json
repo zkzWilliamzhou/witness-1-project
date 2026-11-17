@@ -1,0 +1,46 @@
+{
+  "probes": [
+    {
+      "command": "lock with allowlisted secret in env | check --json with secrets in output",
+      "detail": "",
+      "expected": "no raw secret anywhere",
+      "name": "attack-secret-redaction",
+      "observed": {
+        "leaked": [],
+        "lock_exit": 0
+      },
+      "verdict": "pass"
+    },
+    {
+      "command": "read receipt.entries[0].redaction_rules",
+      "detail": "",
+      "expected": "non-empty rule names, no values",
+      "name": "redaction-rules-recorded",
+      "observed": [
+        "akia",
+        "bearer",
+        "entropy",
+        "ghp",
+        "slack"
+      ],
+      "verdict": "pass"
+    },
+    {
+      "command": "lock with secret written to a declared output file",
+      "detail": "",
+      "expected": "only sha + size recorded",
+      "name": "attack-secret-in-output-file",
+      "observed": {
+        "files": {
+          "o.txt": {
+            "sha": "ed16b16782031a1403f7e119091c3402b1cf4f77d6467cc0e8b1f83e7fdb1b6f",
+            "size": 34
+          }
+        }
+      },
+      "verdict": "pass"
+    }
+  ],
+  "round": 9,
+  "title": "Redaction bypass and secret leakage"
+}

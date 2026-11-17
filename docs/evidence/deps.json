@@ -1,0 +1,88 @@
+{
+  "files_scanned": 13,
+  "imports_by_file": {
+    "__init__.py": [],
+    "__main__.py": [],
+    "canonical.py": [
+      "__future__",
+      "hashlib",
+      "json",
+      "math",
+      "re",
+      "typing"
+    ],
+    "cli.py": [
+      "__future__",
+      "argparse",
+      "os",
+      "sys",
+      "typing"
+    ],
+    "compare.py": [
+      "__future__",
+      "typing"
+    ],
+    "errors.py": [
+      "__future__"
+    ],
+    "manifest.py": [
+      "__future__",
+      "ast",
+      "dataclasses",
+      "json",
+      "os",
+      "re",
+      "shlex",
+      "sys",
+      "typing"
+    ],
+    "receipt.py": [
+      "__future__",
+      "os",
+      "platform",
+      "sys",
+      "typing"
+    ],
+    "report.py": [
+      "__future__",
+      "typing"
+    ],
+    "sandbox.py": [
+      "__future__",
+      "os",
+      "resource",
+      "shutil",
+      "signal",
+      "subprocess",
+      "sys",
+      "tempfile",
+      "typing"
+    ],
+    "store.py": [
+      "__future__",
+      "json",
+      "os",
+      "typing"
+    ],
+    "tree.py": [
+      "__future__",
+      "dataclasses",
+      "os",
+      "stat",
+      "tempfile",
+      "typing"
+    ],
+    "witness.py": [
+      "os",
+      "sys",
+      "witnesspkg"
+    ]
+  },
+  "network_calls": [],
+  "passed": true,
+  "python": "3.10.12",
+  "runtime_network_module_imports": [],
+  "third_party_imports": [],
+  "version": 1,
+  "violations": []
+}

@@ -1,0 +1,94 @@
+{
+  "cases": [
+    {
+      "expected": 0,
+      "kind": "clean",
+      "name": "baseline",
+      "observed": 0,
+      "ok": true
+    },
+    {
+      "expected": 0,
+      "kind": "benign",
+      "name": "benign-comment",
+      "observed": 0,
+      "ok": true
+    },
+    {
+      "expected": 0,
+      "kind": "benign",
+      "name": "benign-whitespace",
+      "observed": 0,
+      "ok": true
+    },
+    {
+      "expected": 1,
+      "kind": "real",
+      "name": "real-stdout-drift",
+      "observed": 1,
+      "ok": true
+    },
+    {
+      "expected": 1,
+      "kind": "real",
+      "name": "real-stderr-drift",
+      "observed": 1,
+      "ok": true
+    },
+    {
+      "expected": 1,
+      "kind": "real",
+      "name": "real-exit-drift",
+      "observed": 1,
+      "ok": true
+    },
+    {
+      "expected": 1,
+      "kind": "real",
+      "name": "real-file-output-drift",
+      "observed": 1,
+      "ok": true
+    },
+    {
+      "expected": 2,
+      "kind": "flaky",
+      "name": "flaky-timeout",
+      "observed": 2,
+      "ok": true
+    },
+    {
+      "expected": 2,
+      "kind": "env",
+      "name": "env-mismatch",
+      "observed": 2,
+      "ok": true
+    },
+    {
+      "expected": 3,
+      "kind": "incomplete",
+      "name": "incomplete-manifest",
+      "observed": 3,
+      "ok": true
+    },
+    {
+      "expected": 2,
+      "kind": "incomplete",
+      "name": "missing-touched-file",
+      "observed": 2,
+      "ok": true
+    },
+    {
+      "expected": 2,
+      "kind": "incomplete",
+      "name": "deleted-entry",
+      "observed": 2,
+      "ok": true
+    }
+  ],
+  "clean_cases": 3,
+  "false_positive_drift": 0,
+  "inconclusive_cases": 4,
+  "missed_real_drift": 0,
+  "total": 12,
+  "unverified_cases": 1
+}

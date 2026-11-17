@@ -1,0 +1,11 @@
+{
+  "confirmed_findings": [],
+  "failed_attacks": [],
+  "failed_probes": [],
+  "probes_failed": 0,
+  "probes_passed": 12,
+  "probes_total": 12,
+  "round": 8,
+  "status": "passed",
+  "title": "Error-path leakage, exit-code contract, cross-platform"
+}

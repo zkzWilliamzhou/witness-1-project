@@ -1,0 +1,177 @@
+{
+  "probes": [
+    {
+      "command": "canonical_bytes({'x': 'invalid-utf8' decode(surrogateescape)})",
+      "detail": "",
+      "expected": "bytes, no crash",
+      "name": "canonical-invalid-utf8",
+      "observed": 26,
+      "verdict": "pass"
+    },
+    {
+      "command": "sha256_text('invalid-utf8')",
+      "detail": "",
+      "expected": "64-hex",
+      "name": "hash-invalid-utf8",
+      "observed": "64-hex",
+      "verdict": "pass"
+    },
+    {
+      "command": "canonical_bytes({'x': 'overlong' decode(surrogateescape)})",
+      "detail": "",
+      "expected": "bytes, no crash",
+      "name": "canonical-overlong",
+      "observed": 20,
+      "verdict": "pass"
+    },
+    {
+      "command": "sha256_text('overlong')",
+      "detail": "",
+      "expected": "64-hex",
+      "name": "hash-overlong",
+      "observed": "64-hex",
+      "verdict": "pass"
+    },
+    {
+      "command": "canonical_bytes({'x': 'rtl' decode(surrogateescape)})",
+      "detail": "",
+      "expected": "bytes, no crash",
+      "name": "canonical-rtl",
+      "observed": 32,
+      "verdict": "pass"
+    },
+    {
+      "command": "sha256_text('rtl')",
+      "detail": "",
+      "expected": "64-hex",
+      "name": "hash-rtl",
+      "observed": "64-hex",
+      "verdict": "pass"
+    },
+    {
+      "command": "canonical_bytes({'x': 'nul' decode(surrogateescape)})",
+      "detail": "",
+      "expected": "bytes, no crash",
+      "name": "canonical-nul",
+      "observed": 16,
+      "verdict": "pass"
+    },
+    {
+      "command": "sha256_text('nul')",
+      "detail": "",
+      "expected": "64-hex",
+      "name": "hash-nul",
+      "observed": "64-hex",
+      "verdict": "pass"
+    },
+    {
+      "command": "canonical_bytes({'x': 'control' decode(surrogateescape)})",
+      "detail": "",
+      "expected": "bytes, no crash",
+      "name": "canonical-control",
+      "observed": 36,
+      "verdict": "pass"
+    },
+    {
+      "command": "sha256_text('control')",
+      "detail": "",
+      "expected": "64-hex",
+      "name": "hash-control",
+      "observed": "64-hex",
+      "verdict": "pass"
+    },
+    {
+      "command": "canonical_bytes({'x': 'bom' decode(surrogateescape)})",
+      "detail": "",
+      "expected": "bytes, no crash",
+      "name": "canonical-bom",
+      "observed": 19,
+      "verdict": "pass"
+    },
+    {
+      "command": "sha256_text('bom')",
+      "detail": "",
+      "expected": "64-hex",
+      "name": "hash-bom",
+      "observed": "64-hex",
+      "verdict": "pass"
+    },
+    {
+      "command": "canonical_bytes({'x': 'huge' decode(surrogateescape)})",
+      "detail": "",
+      "expected": "bytes, no crash",
+      "name": "canonical-huge",
+      "observed": 200008,
+      "verdict": "pass"
+    },
+    {
+      "command": "sha256_text('huge')",
+      "detail": "",
+      "expected": "64-hex",
+      "name": "hash-huge",
+      "observed": "64-hex",
+      "verdict": "pass"
+    },
+    {
+      "command": "normalize_output on binary-ish text",
+      "detail": "",
+      "expected": "no crash, ANSI removed",
+      "name": "normalizer-surrogates",
+      "observed": {
+        "applied": [
+          "line_endings",
+          "ansi"
+        ],
+        "rules": []
+      },
+      "verdict": "pass"
+    },
+    {
+      "command": "safe_relpath(root, nul-path)",
+      "detail": "",
+      "expected": "E_PATH",
+      "name": "path-nul-path",
+      "observed": "E_PATH",
+      "verdict": "pass"
+    },
+    {
+      "command": "safe_relpath(root, invalid-path)",
+      "detail": "",
+      "expected": "E_PATH",
+      "name": "path-invalid-path",
+      "observed": "E_PATH",
+      "verdict": "pass"
+    },
+    {
+      "command": "init + lock + check with binary stdout",
+      "detail": "",
+      "expected": "no crash",
+      "name": "binary-stdout-cli",
+      "observed": [
+        0,
+        0,
+        0
+      ],
+      "verdict": "pass"
+    },
+    {
+      "command": "check with invalid-UTF-8 manifest",
+      "detail": "",
+      "expected": "E_STATE exit 5",
+      "name": "invalid-state-utf8",
+      "observed": {
+        "argv": [
+          "--root",
+          "/tmp/witness-audit-gekl_l52",
+          "check"
+        ],
+        "exit": 5,
+        "stderr": "E_STATE: state file is unreadable\nRun 'witness lock' to create fresh state.\n",
+        "stdout": ""
+      },
+      "verdict": "pass"
+    }
+  ],
+  "round": 5,
+  "title": "Unicode and binary input"
+}

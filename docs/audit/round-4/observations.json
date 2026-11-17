@@ -1,0 +1,38 @@
+{
+  "probes": [
+    {
+      "command": "inject os.replace failure mid-write, then write_atomic again",
+      "detail": "",
+      "expected": "no half-written state, no temp residue",
+      "name": "fault-injection-cleanup",
+      "observed": {
+        "raised": true,
+        "temp_files": [],
+        "unchanged": true
+      },
+      "verdict": "pass"
+    },
+    {
+      "command": "verify atomic replacement after recovery",
+      "detail": "",
+      "expected": "RECOVERED",
+      "name": "recovery-write",
+      "observed": "RECOVERED\n",
+      "verdict": "pass"
+    },
+    {
+      "command": "kill child process during a large atomic write",
+      "detail": "SIGKILL can leave an orphan temp file because no finally block runs. Documented as a known residue limitation; committed state is never partial.",
+      "expected": "committed file stays one of the two complete values; temp residue may remain on SIGKILL",
+      "name": "kill-mid-write",
+      "observed": {
+        "final_bytes": 10,
+        "temp_files": [],
+        "valid": true
+      },
+      "verdict": "pass"
+    }
+  ],
+  "round": 4,
+  "title": "Partial writes"
+}

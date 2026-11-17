@@ -1,0 +1,108 @@
+{
+  "probes": [
+    {
+      "command": "verify with flip-byte",
+      "detail": "",
+      "expected": "exit 4 E_INTEGRITY",
+      "name": "attack-flip-byte",
+      "observed": {
+        "argv": [
+          "--root",
+          "/tmp/witness-audit-b9i11oh5",
+          "verify"
+        ],
+        "exit": 4,
+        "stderr": "E_INTEGRITY: receipt failed integrity verification\nRebuild the receipt with 'witness lock'; do not edit state by hand.\n",
+        "stdout": ""
+      },
+      "verdict": "pass"
+    },
+    {
+      "command": "verify with reorder",
+      "detail": "",
+      "expected": "exit 4 E_INTEGRITY",
+      "name": "attack-reorder",
+      "observed": {
+        "argv": [
+          "--root",
+          "/tmp/witness-audit-b9i11oh5",
+          "verify"
+        ],
+        "exit": 4,
+        "stderr": "E_INTEGRITY: receipt failed integrity verification\nRebuild the receipt with 'witness lock'; do not edit state by hand.\n",
+        "stdout": ""
+      },
+      "verdict": "pass"
+    },
+    {
+      "command": "verify with alter-metadata",
+      "detail": "",
+      "expected": "exit 4 E_INTEGRITY",
+      "name": "attack-alter-metadata",
+      "observed": {
+        "argv": [
+          "--root",
+          "/tmp/witness-audit-b9i11oh5",
+          "verify"
+        ],
+        "exit": 4,
+        "stderr": "E_INTEGRITY: receipt failed integrity verification\nRebuild the receipt with 'witness lock'; do not edit state by hand.\n",
+        "stdout": ""
+      },
+      "verdict": "pass"
+    },
+    {
+      "command": "verify with alter-entry-meta",
+      "detail": "",
+      "expected": "exit 4 E_INTEGRITY",
+      "name": "attack-alter-entry-meta",
+      "observed": {
+        "argv": [
+          "--root",
+          "/tmp/witness-audit-b9i11oh5",
+          "verify"
+        ],
+        "exit": 4,
+        "stderr": "E_INTEGRITY: receipt failed integrity verification\nRebuild the receipt with 'witness lock'; do not edit state by hand.\n",
+        "stdout": ""
+      },
+      "verdict": "pass"
+    },
+    {
+      "command": "verify with intact receipt",
+      "detail": "",
+      "expected": "exit 0",
+      "name": "intact-chain",
+      "observed": {
+        "argv": [
+          "--root",
+          "/tmp/witness-audit-b9i11oh5",
+          "verify"
+        ],
+        "exit": 0,
+        "stderr": "",
+        "stdout": "witness 1.0.0 verified: chain, root, tree and manifest agree\n"
+      },
+      "verdict": "pass"
+    },
+    {
+      "command": "diff intact left vs intact right",
+      "detail": "",
+      "expected": "exit 0",
+      "name": "diff-identical",
+      "observed": {
+        "argv": [
+          "diff",
+          "/tmp/witness-audit-artifacts-43rkhhji/left.json",
+          "/tmp/witness-audit-artifacts-43rkhhji/right.json"
+        ],
+        "exit": 0,
+        "stderr": "",
+        "stdout": "witness 1.0.0 - observable behaviour receipt comparison\nmanifest     f453cbd2ddc8eae4724958a41267e96feac98b0a95b6558f345d7752d045600d\ntree         e9ca981c9c57caab02e0c97b7c0d38f13a454e2f6494d90d9bfddf49542ee1cb -> e9ca981c9c57caab02e0c97b7c0d38f13a454e2f6494d90d9bfddf49542ee1cb\nenv          f9b20361169222eb9fd12cddd83e57e6c22f58ee13e54c9cd8224943bff48914 -> f9b20361169222eb9fd12cddd83e57e6c22f58ee13e54c9cd8224943bff48914\nnormalizers  n1\n\nunchanged (1):\n  - readme-01\n\ndrift (0):\n\ninconclusive (0):\n\nunverified (0):\n\nignored fields (0):\n\nunknown (1):\n  - tree comparison not performed for receipt-to-receipt diff\n\nexit: 0 CLEAN\n\nwitness does not prove correctness, security, absence of defects, production readiness, or equivalence outside the declared commands. Identical outputs do not establish semantic correctness. A green result must never replace tests, review, or threat modelling.\n"
+      },
+      "verdict": "pass"
+    }
+  ],
+  "round": 6,
+  "title": "Hash-chain integrity"
+}

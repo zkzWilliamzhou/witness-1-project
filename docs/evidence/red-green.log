@@ -1,0 +1,43 @@
+RED-GREEN TRANSCRIPT — witness
+Gate: tests must FAIL before the fix and PASS after it, with real assertion failures.
+RED combined exit=1 (non-zero + AssertionError required): OK
+GREEN combined exit=0 (zero required): OK
+--- RED (chain_problems deliberately disabled in receipt.py) ---
+PYTHONPATH=/data/workspace/witness:/data/workspace/witness/tests
+$ python -m unittest test_core.TestSandboxAndReceipt.test_T_S6_4_T_S6_5_chain_and_tamper test_cli.TestEndToEnd.test_T_S6_5_verify_detects_tamper -v
+test_T_S6_4_T_S6_5_chain_and_tamper (test_core.TestSandboxAndReceipt) ... FAIL
+test_T_S6_5_verify_detects_tamper (test_cli.TestEndToEnd) ... FAIL
+
+======================================================================
+FAIL: test_T_S6_4_T_S6_5_chain_and_tamper (test_core.TestSandboxAndReceipt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/data/workspace/witness/tests/test_core.py", line 330, in test_T_S6_4_T_S6_5_chain_and_tamper
+    self.assertTrue(chain_problems(tampered))
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_T_S6_5_verify_detects_tamper (test_cli.TestEndToEnd)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/data/workspace/witness/tests/test_cli.py", line 208, in test_T_S6_5_verify_detects_tamper
+    self.assertEqual(code, 4)
+AssertionError: 0 != 4
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.547s
+
+FAILED (failures=2)
+combined_exit=1
+
+--- GREEN (receipt.py restored) ---
+PYTHONPATH=/data/workspace/witness:/data/workspace/witness/tests
+$ python -m unittest test_core.TestSandboxAndReceipt.test_T_S6_4_T_S6_5_chain_and_tamper test_cli.TestEndToEnd.test_T_S6_5_verify_detects_tamper -v
+test_T_S6_4_T_S6_5_chain_and_tamper (test_core.TestSandboxAndReceipt) ... ok
+test_T_S6_5_verify_detects_tamper (test_cli.TestEndToEnd) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.664s
+
+OK
+combined_exit=0
