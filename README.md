@@ -137,6 +137,3 @@ Twelve executable audit rounds live in `docs/audit/`. Each round has a `commands
 
 MIT. See `LICENSE`.
 
-## A note on popularity
-
-A star count is not an engineering target. This project optimises for a sharp problem, a 30-second demo, zero configuration, a permissive license, deterministic behaviour and honest defaults. Distribution, timing and platform shifts are outside its control. The falsifiable quality target is in `docs/01-research.md`.
